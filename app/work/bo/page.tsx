@@ -122,7 +122,7 @@ export default function Bo() {
           <p className="label sec-label">03 · User persona</p>
           <SplitHeadline className="display md" lines={["Meet Alex.", <em key="e">Open, but cautious.</em>]} />
           <div className="persona">
-            <Reveal className="persona-photo"><img src="/images/bo-persona.jpg" alt="Illustrative portrait of the persona Alexander" /></Reveal>
+            <Reveal className="persona-photo"><img src="/images/bo-persona.webp" alt="Illustrative portrait of the persona Alexander" /></Reveal>
             <Reveal delay={100} className="persona-main">
               <p className="label">Primary persona · Based on supplied research</p>
               <p className="serif persona-name">Alexander</p>
@@ -222,16 +222,16 @@ export default function Bo() {
           <p className="label sec-label">08 · Design system</p>
           <h2 className="display sm"><span className="pink-text">Logo</span> guide</h2>
           <div className="ds-cards">
-            <Reveal><Tilt max={6}><img src="/images/bo-lockup.jpg" alt="bo primary lockup: pink circle logo with the tagline Go with ease" /></Tilt></Reveal>
-            <Reveal delay={120}><Tilt max={6}><img src="/images/bo-icons.jpg" alt="bo iconography: 3D icons for food, tools, groceries, parcels and cars" /></Tilt></Reveal>
+            <Reveal><Tilt max={6}><div className="ds-card lockup"><span className="ds-label">Primary lockup</span><span className="bo-mark">bo</span><span className="bo-tag">Go with ease</span></div></Tilt></Reveal>
+            <Reveal delay={120}><Tilt max={6}><div className="ds-card icons"><span className="ds-label">Iconography · Brand pattern</span><img src="/images/bo-icons.webp" alt="bo 3D icon set: rides, food, delivery, groceries, parcels, cleaning, shopping, pharmacy, handyman, beauty, pet care, carpooling" /></div></Tilt></Reveal>
           </div>
           <h2 className="display sm" style={{ textAlign: "right", marginTop: 48 }}><span className="pink-text">Typo</span>graphy</h2>
-          <Reveal><img className="wide-img" src="/images/bo-type-spec.jpg" alt="Typeface Overused Grotesk, character matrix and colour ramps (pink #FF359A, accent blue, success green, warning orange, neutrals)" /></Reveal>
+          <Reveal><img className="wide-img" src="/images/bo-type-spec.webp" alt="Typeface Overused Grotesk, character matrix and colour ramps (pink #FF359A, accent blue, success green, warning orange, neutrals)" /></Reveal>
           <h2 className="display sm" style={{ marginTop: 56 }}><span className="pink-text">Prototype</span> &amp; Carpool Application</h2>
         </div>
         <div className="mockups">
           {["subway", "billboard", "car"].map((m) => (
-            <Reveal key={m} className="mockup"><img src={`/images/bo-mock-${m}.jpg`} alt={`bo brand mockup: ${m}`} /></Reveal>
+            <Reveal key={m} className="mockup"><img src={`/images/bo-mock-${m}.webp`} alt={`bo brand mockup: ${m}`} /></Reveal>
           ))}
         </div>
       </section>
@@ -240,7 +240,7 @@ export default function Bo() {
       <section className="section white" style={{ paddingTop: 72 }}>
         <div className="wrap">
           <p className="label sec-label">09 · Sketch</p>
-          <Gallery shots={[{ src: "/images/bo-sketch.jpg", alt: "Low-fidelity wireframe sketches of the bo app" }]} single />
+          <Gallery shots={[{ src: "/images/bo-sketch.webp", alt: "Low-fidelity wireframe sketches of the bo app" }]} single />
         </div>
       </section>
 
@@ -249,7 +249,7 @@ export default function Bo() {
         <div className="wrap">
           <p className="label sec-label">08 · UI design</p>
         </div>
-        <Reveal className="ui-illustration"><img src="/images/bo-ui-illustration.jpg" alt="Line-drawn city with a pink bo car and phone" /></Reveal>
+        <Reveal className="ui-illustration"><img src="/images/bo-ui-illustration.webp" alt="Line-drawn city with a pink bo car and phone" /></Reveal>
         <div className="wrap">
           <h2 className="display md pink-text" style={{ marginTop: 24 }}>Home <em>screen</em></h2>
           <p className="ui-intro">The bo Home Screen brings everyday mobility services together in one place, helping users discover convenient and affordable ways to travel.</p>
@@ -267,14 +267,14 @@ export default function Bo() {
           <div className="flow-phones">
             {[["search", "01 · Search", "Start with a familiar destination-first pattern."], ["compare", "02 · Compare", "Show total price and time side by side."], ["review", "03 · Review", "Re-check pickup, arrival, and support within reach."]].map(([k, t, d], i) => (
               <Reveal key={k} delay={i * 140} className={`flow-phone fp-${k}`}>
-                <Tilt max={8}><img src={`/images/bo-${k}.jpg`} alt={`bo ${k} screen`} /></Tilt>
+                <Tilt max={8}><img src={`/images/bo-${k}.webp`} alt={`bo ${k} screen`} /></Tilt>
                 <p className="fp-title">{t}</p><p className="fp-desc">{d}</p>
               </Reveal>
             ))}
           </div>
           <h2 className="display md pink-text" style={{ marginTop: 100 }}><em>Book → Track → Arrive.</em></h2>
         </div>
-        <Reveal className="book-track"><img src="/images/bo-book-track.jpg" alt="Three bo screens: payment, finding a driver, and your captain is on the way" /></Reveal>
+        <Reveal className="book-track"><img src="/images/bo-book-track.webp" alt="Three bo screens: payment, finding a driver, and your captain is on the way" /></Reveal>
       </section>
 
       {/* 09 Validation */}
