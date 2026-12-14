@@ -2114,3 +2114,4 @@ button {
 .stamp:nth-child(5) { transform: rotate(-8deg) translate(20px, 10px); z-index: 1; }
 .stamp:hover { transform: rotate(0) translateY(-8px) scale(1.06); z-index: 9; filter: drop-shadow(2px 10px 10px rgba(0,0,0,.25)); }
 @media (max-width: 560px) { .stamp { width: 96px; } }
+/* stamps v1 */
