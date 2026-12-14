@@ -51,7 +51,7 @@ export default function Nest() {
         <div className="wrap">
           <p className="label sec-label">02 · Information architecture</p>
           <SplitHeadline className="display md" lines={["A place for every task.", <em key="e">Every task in its place.</em>]} />
-          <Reveal className="nest-logo-img"><img src="/images/nest-logo-white.jpg" alt="The Nest logo — Shared living, simplified" /></Reveal>
+          <Reveal className="nest-logo-img"><img src="/images/nest-logo-white.webp" alt="The Nest logo — Shared living, simplified" /></Reveal>
           <div className="ia-grid">
             {ia.map(([t, items], i) => (
               <Reveal key={t} delay={i * 90}>
@@ -77,8 +77,8 @@ export default function Nest() {
           <Reveal className="moodboard">
             <div>
               <div className="mood-logos">
-                <Tilt max={10}><img src="/images/nest-logo-tile-1.jpg" alt="The Nest logo on lavender" /></Tilt>
-                <Tilt max={10}><img src="/images/nest-logo-tile-2.jpg" alt="The Nest logo on cream" /></Tilt>
+                <Tilt max={10}><img src="/images/nest-logo-tile-1.webp" alt="The Nest logo on lavender" /></Tilt>
+                <Tilt max={10}><img src="/images/nest-logo-tile-2.webp" alt="The Nest logo on cream" /></Tilt>
               </div>
               <div className="mood-swatches">
                 {swatches.map((c, i) => (
@@ -89,7 +89,7 @@ export default function Nest() {
             <div>
               <div className="mood-fonts"><span style={{ fontFamily: "var(--font-nest)" }}>Modak</span><span style={{ fontFamily: "Quicksand, var(--font-sans)", fontWeight: 400 }}>Quicksand</span></div>
               <div className="mood-photos">
-                {[1, 2, 3, 4].map((n) => <Tilt key={n} max={10}><img src={`/images/nest-photo-${n}.jpg`} alt="Moodboard reference: real-life chore charts and shared homes" /></Tilt>)}
+                {[1, 2, 3, 4].map((n) => <Tilt key={n} max={10}><img src={`/images/nest-photo-${n}.webp`} alt="Moodboard reference: real-life chore charts and shared homes" /></Tilt>)}
               </div>
             </div>
           </Reveal>
