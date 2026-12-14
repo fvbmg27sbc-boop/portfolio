@@ -15,7 +15,7 @@ export default function Home() {
     <>
       {/* ─── Hero ─── */}
       <section className="hero">
-        <Orbit style={{ right: "-4vw", top: "6vh", width: "min(560px, 70vw)", height: "min(560px, 70vw)" }} />
+        <Orbit labels style={{ right: "-2vw", top: "9vh", width: "min(500px, 62vw)", height: "min(500px, 62vw)" }} />
         <div className="wrap" style={{ position: "relative" }}>
           <Reveal><p className="label" style={{ marginBottom: 28 }}>Digital design intern · UI/UX · Art direction</p></Reveal>
           <SplitHeadline as="h1" lines={[<>Interfaces with <em>feeling.</em></>, <>Experiences with purpose.</>]} />
@@ -32,7 +32,7 @@ export default function Home() {
       </section>
 
       {/* ─── Selected work ─── */}
-      <section id="work" className="wrap" style={{ padding: "64px var(--pad) 72px", scrollMarginTop: 40 }}>
+      <section id="work" className="wrap" style={{ padding: "24px var(--pad) 72px", scrollMarginTop: 40 }}>
         <Reveal><p className="label" style={{ marginBottom: 24 }}>Selected work · 2024/25</p></Reveal>
         <SplitHeadline className="display md" lines={["Three projects.", <em key="e">Three perspectives.</em>]} />
       </section>
@@ -40,30 +40,31 @@ export default function Home() {
       <div className="panels">
         {/* 01 — bo */}
         <section className="panel panel-bo">
-          <div className="wrap grid-2">
+          <div className="wrap grid-2 panel-grid">
             <div>
-              <Parallax speed={0.08}><p className="big-num" style={{ color: "var(--pink)" }}>01</p></Parallax>
-              <p className="label">Self-project · Carpooling case study</p>
-              <h3><em style={{ color: "var(--pink)" }}>bo</em> – Find your people.<br />Share your ride.</h3>
-              <p>Exploring how a social carpooling experience can balance affordability, convenience, trust, and personal comfort.</p>
-              <div className="pills"><span className="pill">Product design</span><span className="pill">UX research</span><span className="pill">Mobile UI</span></div>
-              <Link href="/work/bo" className="arrow-link" data-cursor="Open">Explore case study <span className="arr">↗</span></Link>
+              <Parallax speed={0.06}><p className="big-num" style={{ color: "var(--pink)" }}>01</p></Parallax>
+              <div className="panel-copy">
+                <p className="label">Self-project · Carpooling case study</p>
+                <h3><em style={{ color: "var(--pink)" }}>bo</em> – Find your people.<br />Share your ride.</h3>
+                <p>Exploring how a social carpooling experience can balance affordability, convenience, trust, and personal comfort.</p>
+                <div className="pills"><span className="pill">Product design</span><span className="pill">UX research</span><span className="pill">Mobile UI</span></div>
+                <Link href="/work/bo" className="arrow-link" data-cursor="Open">Explore case study <span className="arr">↗</span></Link>
+              </div>
             </div>
-            <Link href="/work/bo" className="phone-stage" data-cursor="Open" aria-label="Open the bo case study">
-              <Tilt max={14}><img src="/images/bo-phone.jpg" alt="bo app home screen on a phone" /></Tilt>
-              <span className="sticker">Save<br />together</span>
+            <Link href="/work/bo" className="panel-media" data-cursor="Open" aria-label="Open the bo case study">
+              <Tilt max={8}><img src="/images/home-bo-hand.jpg" alt="Hand holding a phone with the bo app home screen" /></Tilt>
             </Link>
           </div>
         </section>
 
         {/* 02 — The Nest */}
         <section className="panel panel-nest">
-          <div className="wrap grid-2">
-            <Link href="/work/the-nest" className="arch" data-cursor="Open" aria-label="Open The Nest project">
-              <img src="/images/nest-arch.jpg" alt="The Nest app inside a purple arch: Roommates without the mess" style={{ width: "100%", maxWidth: 460 }} />
+          <div className="wrap grid-2 panel-grid">
+            <Link href="/work/the-nest" className="panel-media arch" data-cursor="Open" aria-label="Open The Nest project">
+              <img src="/images/home-nest-arch.jpg" alt="The Nest app in a purple arch: Roommates without the mess" />
             </Link>
-            <div>
-              <Parallax speed={0.08}><p className="big-num">02</p></Parallax>
+            <div style={{ color: "var(--purple)" }}>
+              <Parallax speed={0.06}><p className="big-num">02</p></Parallax>
               <p className="label">School project · Interaction design</p>
               <h3>The Nest – Making shared living easier.</h3>
               <p>An everyday product concept exploring how clearer information and thoughtful interactions can simplify shared-household responsibilities.</p>
@@ -75,9 +76,9 @@ export default function Home() {
 
         {/* 03 — CityLegends */}
         <section className="panel panel-cl">
-          <div className="wrap grid-2">
+          <div className="wrap grid-2 panel-grid">
             <div>
-              <Parallax speed={0.08}><p className="big-num">03</p></Parallax>
+              <Parallax speed={0.06}><p className="big-num">03</p></Parallax>
               <p className="label">Internship</p>
               <h3>CityLegends – Designing for urban culture.</h3>
               <p>Selected work from a professional experience at a street-sports and urban-culture company, exploring digital design, visual communication, and collaboration.</p>
@@ -87,12 +88,9 @@ export default function Home() {
               </div>
               <Link href="/work/citylegends" className="arrow-link" data-cursor="Open">Explore <span className="arr">↗</span></Link>
             </div>
-            <Link href="/work/citylegends" data-cursor="Open" aria-label="Open the CityLegends project">
-              <div className="cl-photo">
-                <img src="/images/citylegends-hero.jpg" alt="Skateboarder in front of Amsterdam houses, black and white" />
-                <span className="stamp">CITY<br />LEGENDS</span>
-              </div>
-              <p className="caption">Reference photography · Photo by Gabe / Unsplash</p>
+            <Link href="/work/citylegends" className="panel-media" data-cursor="Open" aria-label="Open the CityLegends project">
+              <div className="cl-photo"><img src="/images/home-cl-photo.jpg" alt="Skateboarder in Amsterdam with the CityLegends logo" /></div>
+              <p className="caption">Reference photography · Photo by Gabe on Unsplash</p>
             </Link>
           </div>
         </section>
@@ -119,14 +117,14 @@ export default function Home() {
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="wrap grid-2" style={{ alignItems: "start" }}>
           <Reveal className="photo-card">
-            <div className="img-box"><img src="/images/portrait.jpg" alt="Portrait of Linh Dao" /></div>
+            <div className="img-box"><img src="/images/home-portrait.jpg" alt="Portrait of Linh Dao" /></div>
             <p className="who">Linh Dao<span>UI/UX Design Intern</span></p>
           </Reveal>
           <div>
             <Reveal><p className="label">A little about me</p></Reveal>
             <SplitHeadline className="display md" lines={["Curious by nature.", <em key="e">Intentional by design.</em>]} />
             <Reveal>
-              <p style={{ marginTop: 24, maxWidth: 46 + "ch" }}>
+              <p style={{ marginTop: 24, maxWidth: "46ch" }}>
                 I&apos;m an emerging UI/UX designer interested in digital experiences, visual storytelling, and the relationship between people and technology.
               </p>
               <dl className="info-table">
@@ -144,15 +142,15 @@ export default function Home() {
 
       {/* ─── Contact ─── */}
       <section id="contact" className="section contact">
-        <Orbit style={{ right: "-10vw", bottom: "-20vh", width: 520, height: 520, opacity: 0.6 }} />
+        <Orbit style={{ right: "-10vw", bottom: "-20vh", width: 520, height: 520, opacity: 0.5 }} />
         <div className="wrap" style={{ position: "relative" }}>
           <Reveal><p className="label" style={{ marginBottom: 24 }}>Let&apos;s talk</p></Reveal>
           <SplitHeadline className="display md" lines={["Have a good", <em key="e">problem to solve?</em>]} />
           <Reveal><p style={{ marginTop: 24, maxWidth: "44ch" }}>I&apos;m open to conversations about UI/UX internships, Marketing/ Communication Internships</p></Reveal>
           <div className="contact-rows">
-            <CopyButton text={site.email} toast="Email copied ✓">{site.email} <span>Copy ↗</span></CopyButton>
+            <CopyButton text={site.email} toast="Email copied ✓">{site.email} <span>↗</span></CopyButton>
             <a href={site.linkedin} target="_blank" rel="noreferrer">LINKEDIN <span>↗</span></a>
-            <a href={site.cv} target="_blank" rel="noreferrer">DOWNLOAD CV <span>↗</span></a>
+            <a href={site.cv} target="_blank" rel="noreferrer" download>DOWNLOAD CV <span>↗</span></a>
           </div>
         </div>
       </section>
