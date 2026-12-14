@@ -2103,3 +2103,14 @@ button {
 .lb-nav.prev { left: 16px; } .lb-nav.next { right: 16px; }
 .rot-frame img { object-fit: var(--fit, cover); }
 .g-popup .rot-frame, .g-email .rot-frame, .g-challenge .rot-frame { background: transparent; }
+
+/* software stamps */
+.stamps { display: flex; flex-wrap: wrap; max-width: 360px; padding: 4px 0 18px 6px; }
+.stamp { width: 112px; height: auto; margin: 0 -10px -26px 0; filter: drop-shadow(1px 3px 3px rgba(0,0,0,.22)); transition: transform .35s var(--ease), filter .35s; position: relative; user-select: none; }
+.stamp:nth-child(1) { transform: rotate(-7deg); z-index: 3; }
+.stamp:nth-child(2) { transform: rotate(6deg) translateY(-8px); z-index: 2; }
+.stamp:nth-child(3) { transform: rotate(-3deg) translateY(6px); z-index: 4; }
+.stamp:nth-child(4) { transform: rotate(5deg) translate(28px, 0); z-index: 5; }
+.stamp:nth-child(5) { transform: rotate(-8deg) translate(20px, 10px); z-index: 1; }
+.stamp:hover { transform: rotate(0) translateY(-8px) scale(1.06); z-index: 9; filter: drop-shadow(2px 10px 10px rgba(0,0,0,.25)); }
+@media (max-width: 560px) { .stamp { width: 96px; } }
