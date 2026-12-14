@@ -121,11 +121,9 @@ export default function Scrapbook() {
       <Piece className="gridpaper" rotate={0.8} delay={0.15}>
         <span className="tape t1" aria-hidden />
         <h3 className="tw-head">Software expertise</h3>
-        <div className="folders">
-          {tools.map((t, i) => (
-            <div className="folder" key={t} style={{ ["--fc" as any]: ["#7cccf5", "#ff2e93", "#493268", "#ffde59", "#111111"][i] }}>
-              <span className="folder-tab" /><span className="folder-body">{t}</span>
-            </div>
+        <div className="stamps">
+          {tools.map((t) => (
+            <img className="stamp" key={t} src={`/images/stamp-${t.toLowerCase()}.webp`} alt={t} title={t} draggable={false} />
           ))}
         </div>
         <h3 className="tw-head" style={{ marginTop: 34 }}>Area of expertise</h3>
