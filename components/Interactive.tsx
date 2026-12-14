@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState, ReactNode, CSSProperties } from "react";
 
 /** Thin rotating rings that drift gently with the mouse. */
-export function Orbit({ style, color = "var(--sky)" }: { style?: CSSProperties; color?: string }) {
+export function Orbit({ style, color = "var(--sky)", labels = false }: { style?: CSSProperties; color?: string; labels?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const move = (e: MouseEvent) => {
@@ -26,6 +26,13 @@ export function Orbit({ style, color = "var(--sky)" }: { style?: CSSProperties; 
           <circle cx="395" cy="190" r="3" fill="currentColor" stroke="none" />
         </g>
         <circle cx="250" cy="215" r="105" />
+        {labels && (
+          <g fill="#111" stroke="none" fontSize="9" letterSpacing="2" fontFamily="var(--font-sans)">
+            <text x="300" y="58" transform="rotate(28 300 58)">UX</text>
+            <text x="118" y="190" transform="rotate(58 118 190)">IDEAS</text>
+            <text x="330" y="330" transform="rotate(-48 330 330)">UI</text>
+          </g>
+        )}
       </svg>
     </div>
   );
