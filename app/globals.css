@@ -1782,7 +1782,12 @@ button {
 .bo-title { font-size: clamp(36px, 6.4vw, 92px) !important; white-space: nowrap; }
 .bo-hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: end; margin-top: 8px; }
 .bo-hero .meta-row { margin-bottom: 120px; }
-.bo-hero-phones img { width: 100%; display: block; }
+.bo-hero { padding-bottom: 0; }
+.bo-hero-phones { position: relative; aspect-ratio: 1 / 0.8; margin-left: -8%; margin-top: -40px; }
+.bo-hero-phones img { position: absolute; display: block; height: auto; filter: drop-shadow(0 24px 40px rgba(60, 0, 30, .25)); }
+.bo-hero-phones .ph-back { width: 60%; left: 4%; top: 16%; }
+.bo-hero-phones .ph-front { width: 62%; right: -8%; top: 3%; }
+@media (max-width: 860px) { .bo-hero-phones { margin: 24px 0 0; } }
 .bo .stages { list-style: none; padding: 0; margin-top: 64px; }
 .bo .stages li { grid-template-columns: 90px 1fr 1fr; }
 .bo .stages .n { font-family: var(--font-serif); font-style: italic; color: var(--pink); font-size: 22px; }
@@ -1804,8 +1809,8 @@ button {
 .themes p { font-size: 11px; margin: 10px 0 0; }
 .key-insight { margin-top: 96px; }
 .key-insight p { font-family: var(--font-serif); font-size: clamp(30px, 4.4vw, 62px); line-height: 1; color: var(--pink); margin: 0 0 18px; max-width: 18ch; letter-spacing: -0.02em; }
-.persona { display: grid; grid-template-columns: 240px 1fr 260px; gap: 40px; margin-top: 56px; align-items: start; }
-.persona-photo img { width: 100%; }
+.persona { display: grid; grid-template-columns: 263.63px 1fr 260px; gap: 40px; margin-top: 56px; align-items: start; }
+.persona-photo img { width: 263.63px; height: 741.54px; max-width: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
 .persona-name { font-size: clamp(36px, 4vw, 54px); margin: 16px 0 6px; }
 .persona-quote { margin: 28px 0; padding-left: 22px; border-left: 3px solid var(--pink); font-family: var(--font-serif); font-style: italic; font-size: clamp(22px, 2.4vw, 32px); line-height: 1.15; max-width: 15ch; }
 .mini { font-size: 8px; letter-spacing: 0.14em; text-transform: uppercase; margin: 32px 0 8px; }
