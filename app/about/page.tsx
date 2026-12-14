@@ -8,14 +8,20 @@ import { site } from "../../lib/site";
 
 export const metadata: Metadata = { title: "About — Linh Dao" };
 
+const experience = [
+  ["Communication / Design Intern", "CityLegends", "Campaign design, custom icons, short-form video, and rebrand research for a street-sport community."],
+  ["UI/UX Designer", "bo · The Nest", "Research-led product concepts spanning mobility, shared living, prototyping, and visual identity."],
+  ["UI/UX Designer", "Scholarly.sg", "Website and mobile product design for Singapore’s #1 tutor marketplace."],
+];
+
 export default function About() {
   return (
     <>
-      <section className="wrap about-hero" style={{ paddingBottom: 120 }}>
+      <section className="wrap about-hero" style={{ paddingBottom: 110 }}>
         <Reveal><p className="label" style={{ marginBottom: 24 }}>About · Linh Dao</p></Reveal>
-        <SplitHeadline as="h1" className="display" lines={["Curious by nature.", <em key="e">Intentional by design.</em>]} />
+        <SplitHeadline as="h1" className="display md" lines={["Curious by nature.", <em key="e">Intentional by design.</em>]} />
         <div className="about-intro">
-          <Reveal className="img-box"><img src="/images/portrait.jpg" alt="Linh Dao at a café table with an ice-cream sundae" /></Reveal>
+          <Reveal className="img-box"><img src="/images/about-portrait.jpg" alt="Linh Dao at a café table with an ice-cream sundae" /></Reveal>
           <Reveal delay={200}>
             <p className="bio">
               I&apos;m an emerging digital designer interested in the intersection of user experience, visual culture, and digital products. I enjoy
@@ -34,40 +40,48 @@ export default function About() {
       </section>
 
       <section className="section path">
-        <Orbit style={{ right: "-6vw", top: "-6vw", width: 420, height: 420 }} />
+        <Orbit color="rgba(124,204,245,.35)" style={{ right: "4vw", top: 40, width: 420, height: 420 }} />
         <div className="wrap" style={{ position: "relative" }}>
-          <Reveal><p className="label" style={{ marginBottom: 20 }}>My background</p></Reveal>
-          <SplitHeadline className="display" lines={[<><span className="caps">A curious path,</span> <em>made by hand.</em></>]} />
+          <div className="path-head">
+            <Reveal><p className="label">My background</p></Reveal>
+            <Reveal><p className="avail"><span className="dot sky" aria-hidden /> Available from Jan 01, 2027</p></Reveal>
+          </div>
+          <SplitHeadline className="display md path-title" lines={["A curious path,", <em key="e">made with intention. <span className="spark">✦</span></em>]} />
           <Scrapbook />
+
+          <div className="field-notes">
+            <Reveal><p className="label sky-text">Field notes</p></Reveal>
+            <Reveal><h3 className="serif notes-title">Experience, in practice.</h3></Reveal>
+            <ol>
+              {experience.map(([role, org, desc], i) => (
+                <Reveal as="li" key={org} delay={i * 80}>
+                  <span className="n">0{i + 1}</span>
+                  <span className="role"><b>{role}</b><small>{org}</small></span>
+                  <span className="desc">{desc}</span>
+                </Reveal>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 
       <section className="section">
-        <div className="wrap">
-          <div className="about-cols">
-            <Reveal>
-              <p className="label">Interests</p>
-              <ul>
-                <li>UI/UX &amp; product design</li><li>Editorial digital design</li>
-                <li>Interaction &amp; visual systems</li><li>User research &amp; prototyping</li>
-              </ul>
-            </Reveal>
-            <Reveal delay={100}>
-              <p className="label">Tools</p>
-              <ul><li>Figma</li><li>Adobe Photoshop</li><li>InDesign</li><li>Canva</li><li>Capcut</li></ul>
-            </Reveal>
-            <Reveal delay={200}>
-              <p className="label">Education &amp; experience</p>
-              <ul>
-                <li>HAN University of Applied Science<small>Bachelor of Arts in Communication · 2023–2027</small></li>
-                <li>CityLegends<small>Marketing/ Communication Intern<br />09/2025 – 02/2026</small></li>
-              </ul>
-            </Reveal>
-          </div>
-          <div style={{ display: "flex", gap: 40, flexWrap: "wrap", marginTop: 72 }}>
+        <div className="wrap about-cols">
+          <Reveal>
+            <p className="label">Interests</p>
+            <ul>
+              <li>UI/UX &amp; product design</li><li>Editorial digital design</li>
+              <li>Interaction &amp; visual systems</li><li>User research &amp; prototyping</li>
+            </ul>
+          </Reveal>
+          <Reveal delay={100}>
+            <p className="label">Tools</p>
+            <ul><li>Figma</li><li>Adobe Photoshop</li><li>InDesign</li><li>Canva</li><li>Capcut</li></ul>
+          </Reveal>
+          <Reveal delay={200} className="about-ctas">
+            <a href={site.cv} className="arrow-link" target="_blank" rel="noreferrer" download>Download CV <span className="arr">↗</span></a>
             <Link href="/#work" className="arrow-link">See selected work <span className="arr">↗</span></Link>
-            <a href={site.cv} className="arrow-link" target="_blank" rel="noreferrer">Download CV <span className="arr">↗</span></a>
-          </div>
+          </Reveal>
         </div>
       </section>
     </>
