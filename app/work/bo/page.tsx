@@ -257,7 +257,7 @@ export default function Bo() {
           <h2 className="display md pink-text" style={{ marginTop: 24 }}>Home <em>screen</em></h2>
           <p className="ui-intro">The bo Home Screen brings everyday mobility services together in one place, helping users discover convenient and affordable ways to travel.</p>
           <div className="annotated">
-            <Reveal className="annotated-phone"><Tilt max={6}><img src="/images/bo-home-phone.jpg" alt="bo home screen" /></Tilt></Reveal>
+            <Reveal className="annotated-phone"><Tilt max={6}><img src="/images/bo-home-screen.webp" alt="bo home screen" /></Tilt></Reveal>
             <ol className="annots">
               {annotations.map(([t, d], i) => (
                 <Reveal as="li" key={t} delay={i * 120}><span className="num">{i + 1}</span><div><b>{t}</b><p>{d}</p></div></Reveal>
