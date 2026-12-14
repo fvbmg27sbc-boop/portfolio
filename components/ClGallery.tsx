@@ -8,12 +8,15 @@ const challenges = ["ryan", "ilia", "pumpkin", "bobreese", "jeff", "ilia2", "jef
 const covers = ["dom", "justin", "anthony", "nyjah", "logan", "jayden", "matej"].map((n) => `/images/cl-cover-${n}.webp`);
 
 const shots: Shot[] = [
-  { src: "/images/cl-yellow.jpg", alt: "CityLegends 2025 graphic", className: "g-yellow" },
+  { src: "/images/cl-g-sticker.webp", alt: "CityLegends 2025 street jam sticker", className: "g-yellow" },
   { src: "/images/cl-hebell.jpg", alt: "Hebell giveaway graphic", className: "g-hebell" },
-  { src: "/images/cl-halloween.jpg", alt: "Halloween challenge poster", className: "g-halloween" },
-  { src: "/images/cl-christmas.jpg", alt: "Christmas challenge poster", className: "g-christmas" },
-  { src: "/images/cl-360.jpg", alt: "Aaron Cobo 360 lbs event graphic", className: "g-360" },
-  { src: "/images/cl-collage.jpg", alt: "Athlete card collage", className: "g-collage" },
+  { src: "/images/cl-g-halloween.webp", alt: "Halloween challenge prizes poster", className: "g-o3" },
+  { src: "/images/cl-g-christmas.webp", alt: "Christmas challenge poster", className: "g-o3" },
+  { src: "/images/cl-g-christmas-sweater.webp", alt: "Christmas challenge sweater prize poster", className: "g-o3" },
+  { src: "/images/cl-g-halloween-jams.webp", alt: "Halloween jams event poster", className: "g-o3" },
+  { src: "/images/cl-g-grind-trick.webp", alt: "Best grind trick challenge winners poster", className: "g-o4" },
+  { src: "/images/cl-g-360.webp", alt: "Aaron Cobo 360 lbs event graphic", className: "g-o4" },
+  { src: "/images/cl-g-collage.webp", alt: "Athlete merch collage", className: "g-o4" },
 ];
 
 export default function ClGallery() {
