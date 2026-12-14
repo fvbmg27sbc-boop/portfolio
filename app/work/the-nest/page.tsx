@@ -28,7 +28,7 @@ export default function Nest() {
               <div><dt>Status</dt><dd>Concept project</dd></div>
             </dl>
           </div>
-          <Tilt max={5} className="nest-hero-img"><img src="/images/nest-hero.jpg" alt="The Nest home screen in a purple arch: Our home. Our routine. One Nest." /></Tilt>
+          <Tilt max={5} className="nest-hero-img"><img src="/images/nest-hero.webp" alt="The Nest home screen in a purple arch: Our home. Our routine. One Nest." /></Tilt>
         </div>
       </section>
 
@@ -103,7 +103,7 @@ export default function Nest() {
           <div className="nest-ui">
             <div className="screen-grid">
               {[1, 2, 3, 4].map((n, i) => (
-                <Reveal key={n} delay={i * 100}><Tilt><img src={`/images/nest-screen-${n}.jpg`} alt={["Home", "Bathroom reset guide", "Chores", "Agenda"][i] + " screen"} /></Tilt></Reveal>
+                <Reveal key={n} delay={i * 100}><Tilt><img src={`/images/nest-screen-${n}.webp`} alt={["Home", "Bathroom reset guide", "Chores", "Agenda"][i] + " screen"} /></Tilt></Reveal>
               ))}
             </div>
             <div className="principles">
