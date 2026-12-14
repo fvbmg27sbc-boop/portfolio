@@ -6,6 +6,8 @@ import "@fontsource/dm-mono/latin-400.css";
 import "@fontsource/dm-mono/latin-500.css";
 import "@fontsource/archivo-black/latin-400.css";
 import "@fontsource/modak/latin-400.css";
+import "@fontsource/courier-prime/latin-400.css";
+import "@fontsource/courier-prime/latin-700.css";
 import "./globals.css";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";

@@ -52,7 +52,7 @@ export default function Home() {
               </div>
             </div>
             <Link href="/work/bo" className="panel-media" data-cursor="Open" aria-label="Open the bo case study">
-              <Tilt max={8}><img src="/images/home-bo-hand.jpg" alt="Hand holding a phone with the bo app home screen" /></Tilt>
+              <Tilt max={8}><img src="/images/home-bo-hand.webp" alt="Hand holding a phone with the bo app home screen" /></Tilt>
             </Link>
           </div>
         </section>
@@ -61,7 +61,7 @@ export default function Home() {
         <section className="panel panel-nest">
           <div className="wrap grid-2 panel-grid">
             <Link href="/work/the-nest" className="panel-media arch" data-cursor="Open" aria-label="Open The Nest project">
-              <img src="/images/home-nest-arch.jpg" alt="The Nest app in a purple arch: Roommates without the mess" />
+              <img src="/images/home-nest-arch.webp" alt="The Nest app in a purple arch: Roommates without the mess" />
             </Link>
             <div style={{ color: "var(--purple)" }}>
               <Parallax speed={0.06}><p className="big-num">02</p></Parallax>
@@ -117,7 +117,7 @@ export default function Home() {
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="wrap grid-2" style={{ alignItems: "start" }}>
           <Reveal className="photo-card">
-            <div className="img-box"><img src="/images/home-portrait.jpg" alt="Portrait of Linh Dao" /></div>
+            <div className="img-box"><img src="/images/home-portrait.webp" alt="Portrait of Linh Dao" /></div>
             <p className="who">Linh Dao<span>UI/UX Design Intern</span></p>
           </Reveal>
           <div>
