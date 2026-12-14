@@ -2093,3 +2093,5 @@ button {
 .rot-dots i.on { background: var(--orange); width: 14px; border-radius: 3px; }
 .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); color: #fff; font-size: 28px; padding: 16px; z-index: 2; }
 .lb-nav.prev { left: 16px; } .lb-nav.next { right: 16px; }
+.rot-frame img { object-fit: var(--fit, cover); }
+.g-popup .rot-frame, .g-email .rot-frame { background: transparent; }
