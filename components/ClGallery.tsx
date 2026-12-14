@@ -1,8 +1,10 @@
 "use client";
 import Gallery, { Shot } from "./Gallery";
+import Rotator from "./Rotator";
+
+const covers = ["dom", "justin", "anthony", "nyjah", "logan", "jayden", "matej"].map((n) => `/images/cl-cover-${n}.webp`);
 
 const shots: Shot[] = [
-  { src: "/images/cl-video-cover.jpg", alt: "Video cover: Best of Dom Tomato", caption: "Video covers", className: "g-video" },
   { src: "/images/cl-popup.jpg", alt: "In-app pop-up: Ricky Glaser challenge", caption: "In-app pop-up noti", className: "g-popup" },
   { src: "/images/cl-challenge.jpg", alt: "In-app challenge cover", caption: "In-app challenge covers", className: "g-challenge" },
   { src: "/images/cl-email.jpg", alt: "Welcome email chain header", caption: "Email Welcoming chain", className: "g-email" },
@@ -20,9 +22,10 @@ export default function ClGallery() {
       shots={shots}
       layout={(items) => (
         <div className="cl-gallery">
-          {items.slice(0, 6)}
+          <Rotator images={covers} alt="Best of video covers for CityLegends athletes" caption="Video covers" className="g-video" />
+          {items.slice(0, 5)}
           <p className="g-other serif">Other<br />Graphic<br />Designs</p>
-          {items.slice(6)}
+          {items.slice(5)}
         </div>
       )}
     />
