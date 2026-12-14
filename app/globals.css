@@ -2077,3 +2077,9 @@ button {
 .bubbly .bw { display: inline-block; white-space: nowrap; margin-right: .28em; }
 .bubbly .bw span { display: inline-block; -webkit-text-stroke: 2px #fff; paint-order: stroke fill; text-shadow: 0 3px 0 rgba(0,0,0,.15); transition: transform .3s var(--ease); }
 .bubbly .bw span:hover { transform: translateY(-6px) scale(1.15); }
+.nest-hero { padding-bottom: 0; }
+.nest-hero-grid { align-items: end; }
+.nest-hero-copy { grid-column: 1; padding-bottom: 64px; }
+.nest-hero-img { max-width: 540px; justify-self: end; width: 100%; }
+.nest .screen-grid img { filter: none; }
+.nest-hero-img img { margin-bottom: -7.4%; }
