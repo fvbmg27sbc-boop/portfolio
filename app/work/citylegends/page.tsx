@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Reveal, SplitHeadline } from "../../../components/Reveal";
+import ReelVideo from "../../../components/ReelVideo";
 import ClGallery from "../../../components/ClGallery";
 import NextProject from "../../../components/NextProject";
 
@@ -78,8 +79,7 @@ export default function CityLegends() {
           <div className="reels">
             {reels.map(([src, v], i) => (
               <Reveal key={src} delay={i * 100}>
-                {/* TIP: swap <img> for <video src="/videos/clip.mp4" muted loop playsInline autoPlay /> to show the real clip */}
-                <div className="reel" data-cursor="Play"><img src={`/images/${src}`} alt="Short-form video still" /><span className="play" aria-hidden>▶</span></div>
+                <div className="reel"><ReelVideo src={`/videos/${src.replace(".jpg", ".mp4")}`} poster={`/images/${src}`} label={`Short-form video, ${v}`} /></div>
                 <p className="views">{v}</p>
               </Reveal>
             ))}
