@@ -1,70 +1,78 @@
 import type { Metadata } from "next";
 import { Reveal, SplitHeadline } from "../../../components/Reveal";
-import { Tilt, Flow } from "../../../components/Interactive";
+import { Tilt } from "../../../components/Interactive";
 import NextProject from "../../../components/NextProject";
+import Gallery from "../../../components/Gallery";
 
 export const metadata: Metadata = { title: "bo — Social carpooling case study · Linh Dao" };
 
-// NOTE: Small text I couldn't read clearly in the Figma screenshots has draft copy — check it against your design.
 const stages = [
-  ["Awareness", "Understand the practical and financial value of sharing a ride."],
-  ["Consideration", "Compare price, time and safety before committing."],
-  ["Booking", "Feel in control of who you ride with, and when."],
-  ["Usage", "Stay informed and comfortable during the ride itself."],
-  ["Loyalty", "Find enough value to choose a shared ride again."],
+  ["Awareness", "Understand the practical and financial value of sharing."],
+  ["Consideration", "Compare price, time, and safety in one place."],
+  ["Booking", "Get trust, transparency, and control before committing."],
+  ["Usage", "Feel safe, comfortable, and informed during the ride."],
+  ["Loyalty", "See lasting value and a reason to share again."],
 ];
-const quotes = [
-  ["“I always open ride-hailing apps to see which one is cheaper.”", "Interview · student, 21", false],
-  ["“The idea of sharing a ride with a stranger to split the cost is great, as long as we’re going in the same direction.”", "Interview · young professional", true],
-  ["“I spend around €100 to almost €300 per month on transportation in the Netherlands.”", "Interview · international student", false],
-  ["“If ride-sharing services could reduce transportation costs by 40–50%, it would definitely be worth considering.”", "Interview · commuter", true],
-  ["“The biggest issue with ride-sharing is the time. Sometimes, picking up another passenger can feel inconvenient and not worth the wait.”", "Interview · commuter", false],
-  ["“If I’m sharing a ride with a stranger, I’ll naturally feel more cautious.”", "Interview · student", true],
+const quotes: [string, string][] = [
+  ["“I always open ride-hailing apps to see which one is cheaper.”", "q1"],
+  ["“The idea of sharing a ride with a stranger to split the cost is great, as long as we're going in the same direction.”", "q2 pink"],
+  ["“I spend around €100 to almost €300 per month on transportation. That's quite expensive in the Netherlands.”", "q3"],
+  ["“The biggest issue with ride-sharing is the time. Sometimes, picking up another passenger can feel a bit inconvenient and not worth the wait.”", "q4"],
+  ["“If I'm sharing a ride with a stranger, I'll naturally feel more cautious.”", "q5 pink"],
+  ["“If a ride-sharing service could reduce transportation costs by 40–50%, it would definitely be worth considering.”", "q6"],
 ];
-const insights = [
-  ["Price opens the door", "Saving money is the first reason people consider sharing."],
-  ["Trust keeps it open", "Who you ride with matters as much as what you pay."],
-  ["Time is the hidden cost", "Detours and waiting quickly cancel out the savings."],
-  ["Control builds comfort", "People want to choose, check and change before they commit."],
+const themes = [
+  ["Affordability", "People compare prices, discounts, and alternatives before booking."],
+  ["Time", "Detours and additional waiting can undermine the value of sharing."],
+  ["Trust", "Verification, transparent profiles, and clear trip details may build confidence."],
+  ["Personal comfort", "Users want control over companions, privacy, and social interaction."],
 ];
-const journeyRows = [
-  ["Doing", ["Hears about carpooling from friends or ads", "Compares apps and prices", "Picks a ride and a co-rider", "Meets up and travels", "Rates the ride, books again"]],
-  ["Thinking", ["“Is this really cheaper?”", "“Who will I be riding with?”", "“What if they’re late?”", "“Is this the right route?”", "“Was it worth it?”"]],
-  ["Feeling", ["Curious", "Hesitant", "Cautious", "Relieved / alert", "Satisfied"]],
-  ["Pain points", ["Value isn’t clear", "Too many unknowns", "Little info about co-riders", "Uncertain timing", "No reason to return"]],
-  ["Opportunities", ["Show savings upfront", "Compare in one place", "Verified profiles & reviews", "Live tracking & sharing", "Rewards for regular riders"]],
+const journey: [string, string[], boolean?][] = [
+  ["Goal", ["Discover value", "Choose confidently", "Book with control", "Travel comfortably", "Keep saving"]],
+  ["Actions", ["See campaigns and recommendations", "Compare apps, prices, reviews, time", "Select destination, profile, ride and payment", "Meet, follow route and rate", "Review, repeat and earn"]],
+  ["Touchpoints", ["Social and word of mouth", "Apps, promotions and reviews", "Search, profiles and checkout", "Driver, passengers and live map", "History and rewards"]],
+  ["Pain points", ["Benefits feel unclear", "Information is fragmented", "Safety and pickup uncertainty", "Detours and social discomfort", "Value is easy to forget"]],
+  ["Emotion", ["Curious ↗", "Uncertain ~", "Cautious ↓", "Reassured ↗", "Valued ↑"], true],
+  ["Opportunity", ["Communicate potential savings", "Compare cost, duration and details", "Verify people and clarify pricing", "Track live, set quiet mode, access support", "Summarise savings and benefits"]],
 ];
 const hmw = [
-  "help users better understand the value of ride-sharing at first contact?",
+  "help users understand the value of ride-sharing at first contact?",
   "help users trust the people they share a ride with?",
   "reduce anxiety and improve perceived safety throughout the journey?",
   "reduce uncertainty around waiting times and detours?",
   "make ride-sharing valuable enough to use repeatedly?",
 ];
-const clusters = [
-  ["Affordability", "#FFE3EF", "-2deg", ["Split-cost calculator", "Savings tracker", "Student discounts"]],
-  ["Trust & safety", "#FFF", "1.5deg", ["Verified profiles", "Ride reviews", "Share-my-trip", "Women-only option"]],
-  ["Time & convenience", "#FFF", "1deg", ["Route-match score", "Max-detour setting", "Live ETA"]],
-  ["Personal comfort", "#FFE3EF", "-1.5deg", ["Quiet-ride preference", "Music & chat settings", "Favourite co-riders"]],
+const ideas: [string, string, string, string[]][] = [
+  ["Affordability", "#FDF9EA", "-1.5deg", ["Savings dashboard", "Student verification & discounts", "Loyalty points & rewards"]],
+  ["Trust & safety", "#FFC4E1", "1.2deg", ["Identity verification", "Ratings", "SOS support", "Live route sharing"]],
+  ["Time & convenience", "#D6E6FD", "-0.6deg", ["AI-assisted matching", "Flexible pickup", "Recurring bookings", "Clear arrival estimates"]],
+  ["Personal comfort", "#FFFFFF", "0.8deg", ["Passenger preferences", "Relevant matching", "Quiet ride", "Shared or private choice"]],
+];
+const annotations = [
+  ["Quick access", "The prominent destination search and separate Ride and Carpooling options help users start their journey with minimal effort."],
+  ["Promotions & discovery", "Promotional banners and offer cards highlight potential savings and encourage users to explore available deals, supporting bo’s focus on affordable, convenient mobility."],
+  ["Beyond transportation", "Additional services such as food, delivery, groceries, and handyman support create a central hub for everyday needs without hiding the core mobility features."],
 ];
 
 export default function Bo() {
   return (
     <div className="bo">
       {/* Hero */}
-      <section className="cs-hero bo-hero">
-        <div className="wrap grid-2">
-          <div>
-            <Reveal><p className="label" style={{ marginBottom: 20 }}>Self-project · Carpooling case study</p></Reveal>
-            <SplitHeadline as="h1" className="display md" lines={[<><em>bo</em> – Find your people.</>, "Share your ride."]} />
-            <Reveal><p className="lead" style={{ marginTop: 24 }}>Designing a more affordable, transparent and comfortable shared-ride experience for everyday city journeys.</p></Reveal>
-            <dl className="meta-row">
-              <div><dt>Role</dt><dd>UX/UI designer</dd></div>
-              <div><dt>Type</dt><dd>Self-project</dd></div>
-              <div><dt>Focus</dt><dd>Research · Product · Mobile UI</dd></div>
-            </dl>
+      <section className="bo-hero">
+        <div className="wrap">
+          <Reveal><p className="label" style={{ marginBottom: 18 }}>Mobile app concept</p></Reveal>
+          <SplitHeadline as="h1" className="display md bo-title" lines={["bo – Find your people. Share your ride."]} />
+          <div className="bo-hero-grid">
+            <div>
+              <Reveal><p className="lead" style={{ marginTop: 8 }}>Designing a more affordable, transparent, and comfortable ride-sharing experience for young urban commuters.</p></Reveal>
+              <dl className="meta-row">
+                <div><dt>Discipline</dt><dd>UI/UX · Product design</dd></div>
+                <div><dt>Audience</dt><dd>Young urban commuters</dd></div>
+                <div><dt>Tools</dt><dd>Figma</dd></div>
+              </dl>
+            </div>
+            <Tilt max={6} className="bo-hero-phones"><img src="/images/bo-hero-phones.jpg" alt="Two bo app screens: Choose your ride and Home" /></Tilt>
           </div>
-          <div className="phone-stage"><Tilt><img src="/images/bo-phone.jpg" alt="bo app home screen" /></Tilt></div>
         </div>
       </section>
 
@@ -73,12 +81,10 @@ export default function Bo() {
         <div className="wrap">
           <p className="label sec-label">01 · The problem</p>
           <SplitHeadline className="display md" lines={["Saving money is easy to understand.", <em key="e">Trusting the ride is harder.</em>]} />
-          <ol className="stages" style={{ listStyle: "none", padding: 0, marginTop: 56 }}>
+          <ol className="stages">
             {stages.map(([s, d], i) => (
-              <Reveal as="li" key={s} delay={i * 80}>
-                <span className="mono" style={{ color: "var(--pink)" }}>0{i + 1}</span>
-                <span className="serif">{s}</span>
-                <span className="small">{d}</span>
+              <Reveal as="li" key={s} delay={i * 70}>
+                <span className="n">0{i + 1}</span><span className="serif">{s}</span><span className="small">{d}</span>
               </Reveal>
             ))}
           </ol>
@@ -86,33 +92,26 @@ export default function Bo() {
       </section>
 
       {/* 02 Research */}
-      <section className="section" style={{ background: "var(--ink)", color: "#fff" }}>
+      <section className="section dark">
         <div className="wrap">
           <p className="label sec-label">02 · Qualitative research</p>
-          <div className="grid-2" style={{ alignItems: "end" }}>
-            <SplitHeadline className="display md" lines={["Listen closely.", <em key="e">Patterns emerge.</em>]} />
-            <Reveal><p className="small" style={{ maxWidth: "48ch" }}>The following interviews are qualitative notes that informed the project’s direction. They capture how people talk about cost, time and trust when sharing a ride.</p></Reveal>
-          </div>
-          <div className="card-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", marginTop: 56 }}>
-            {quotes.map(([q, who, pink], i) => (
-              <Reveal key={i} delay={(i % 3) * 120}>
-                <Tilt max={8}><blockquote className={`quote-card ${pink ? "pink" : ""}`} style={{ margin: 0 }}>{q}<small>{who}</small></blockquote></Tilt>
+          <SplitHeadline className="display md" lines={["Listen closely.", <em key="e">Patterns emerge.</em>]} />
+          <Reveal><p className="research-intro">The following statements are qualitative interview evidence supplied for this project. No sample size or statistical conclusion is implied.</p></Reveal>
+          <div className="quotes">
+            {quotes.map(([q, cls], i) => (
+              <Reveal key={i} className={`quote ${cls}`} delay={(i % 2) * 120}>
+                <Tilt max={5}><blockquote>{q}<small>Qualitative interview statement</small></blockquote></Tilt>
               </Reveal>
             ))}
           </div>
-          <div className="card-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", marginTop: 64 }}>
-            {insights.map(([t, d], i) => (
-              <Reveal key={t} delay={i * 100} className="insight">
-                <span className="n">0{i + 1}</span>
-                <p style={{ margin: "8px 0 0" }}><b>{t}.</b> {d}</p>
-              </Reveal>
+          <div className="themes">
+            {themes.map(([t, d], i) => (
+              <Reveal key={t} delay={i * 90}><span className="n">0{i + 1}</span><b>{t}</b><p>{d}</p></Reveal>
             ))}
           </div>
-          <Reveal>
-            <p className="display sm" style={{ color: "var(--pink)", marginTop: 96, maxWidth: "20ch" }}>
-              <em style={{ color: "var(--pink)" }}>“The opportunity is not simply to make rides cheaper. It is to make shared rides feel worth choosing.”</em>
-            </p>
-            <p className="label" style={{ marginTop: 16 }}>Key insight</p>
+          <Reveal className="key-insight">
+            <p><em>“The opportunity is not simply to make rides cheaper. It is to make shared rides feel worth choosing.”</em></p>
+            <span className="label">Key insight</span>
           </Reveal>
         </div>
       </section>
@@ -122,35 +121,37 @@ export default function Bo() {
         <div className="wrap">
           <p className="label sec-label">03 · User persona</p>
           <SplitHeadline className="display md" lines={["Meet Alex.", <em key="e">Open, but cautious.</em>]} />
-          <Reveal>
-            <div className="grid-2" style={{ marginTop: 56, alignItems: "start", gridTemplateColumns: "auto 1fr 1fr" }}>
-              <div style={{ width: 160, height: 200, background: "var(--pink)", display: "grid", placeItems: "center", fontFamily: "var(--font-serif)", fontSize: 90, color: "#fff" }} aria-hidden>A</div>
-              <div>
-                <p className="serif" style={{ fontSize: 40, margin: 0 }}>Alexander</p>
-                <p className="small" style={{ margin: "4px 0 20px" }}>24 · Junior marketing executive · Amsterdam</p>
-                <p className="serif" style={{ fontSize: 24, lineHeight: 1.2, fontStyle: "italic" }}>“I want a journey that is affordable and convenient, but above all, I need to feel safe and comfortable with the person I’m sharing it with.”</p>
-              </div>
-              <div className="small">
-                <p><b>Goals</b><br />Lower monthly travel costs · Predictable travel times · Meet like-minded people</p>
-                <p><b>Frustrations</b><br />Unknown co-riders · Unclear pick-up times · Detours that eat into savings</p>
-                <p><b>Behaviour</b><br />Frequently travels between cities. Opens several apps to compare before booking.</p>
-              </div>
-            </div>
-          </Reveal>
+          <div className="persona">
+            <Reveal className="persona-photo"><img src="/images/bo-persona.jpg" alt="Illustrative portrait of the persona Alexander" /></Reveal>
+            <Reveal delay={100} className="persona-main">
+              <p className="label">Primary persona · Based on supplied research</p>
+              <p className="serif persona-name">Alexander</p>
+              <p className="small">24 · Junior Marketing Executive<br />Amsterdam, Netherlands</p>
+              <blockquote className="persona-quote">“I want a journey that is affordable and convenient, but above all, I need to feel safe and comfortable with the person I&apos;m sharing it with.”</blockquote>
+              <p className="small">Frequently travels between home, work, cafés, and social activities. Open to sharing, but cautious about strangers and personal space.</p>
+            </Reveal>
+            <Reveal delay={200} className="persona-lists">
+              <p className="mini">Goals</p>
+              <ul>{["Convenient daily transport", "Lower travel expenses", "Affordable surge alternatives", "Safety and trust", "Control over sharing"].map((x) => <li key={x}>{x}</li>)}</ul>
+              <p className="mini">Pain points</p>
+              <ul>{["Unpredictable prices", "Unclear arrangements", "Safety and privacy concerns", "Detours and waiting", "Uncomfortable interactions"].map((x) => <li key={x}>{x}</li>)}</ul>
+            </Reveal>
+          </div>
         </div>
       </section>
 
       {/* 04 Journey */}
-      <section className="section" style={{ background: "#efede8" }}>
+      <section className="section grey">
         <div className="wrap">
           <p className="label sec-label">04 · Customer journey</p>
           <SplitHeadline className="display md" lines={["One journey.", <em key="e">Five moments of truth.</em>]} />
-          <Reveal className="hscroll" style={{ marginTop: 56 }}>
+          <Reveal><p className="research-intro" style={{ color: "var(--ink)" }}>The emotional curve is directional, not a numerical score.</p></Reveal>
+          <Reveal className="hscroll">
             <table className="journey">
-              <thead><tr><td /> {stages.map(([s]) => <th key={s}>{s}</th>)}</tr></thead>
+              <thead><tr><td />{stages.map(([s]) => <th key={s}>{s}</th>)}</tr></thead>
               <tbody>
-                {journeyRows.map(([k, cells]) => (
-                  <tr key={k as string}><td>{k as string}</td>{(cells as string[]).map((c, i) => <td key={i}>{c}</td>)}</tr>
+                {journey.map(([k, cells, emo]) => (
+                  <tr key={k} className={emo ? "emo" : ""}><td>{k}</td>{cells.map((c, i) => <td key={i}>{c}</td>)}</tr>
                 ))}
               </tbody>
             </table>
@@ -159,12 +160,12 @@ export default function Bo() {
       </section>
 
       {/* 05 HMW */}
-      <section className="section" style={{ background: "var(--pink)" }}>
+      <section className="section pinkbg">
         <div className="wrap">
           <p className="label sec-label">05 · Problem framing</p>
           <SplitHeadline className="display md" lines={[<>From insight to <em style={{ color: "#fff" }}>possibility.</em></>]} />
-          <ol className="hmw" style={{ listStyle: "none", padding: 0, marginTop: 48 }}>
-            {hmw.map((h, i) => <Reveal as="li" key={i} delay={i * 80}><b>How might we</b> {h}</Reveal>)}
+          <ol className="hmw">
+            {hmw.map((h, i) => <Reveal as="li" key={i} delay={i * 70}><span className="n">0{i + 1}</span><span>How might we <b>{h}</b></span></Reveal>)}
           </ol>
         </div>
       </section>
@@ -174,12 +175,15 @@ export default function Bo() {
         <div className="wrap">
           <p className="label sec-label">06 · Ideation / Crazy 8</p>
           <SplitHeadline className="display md" lines={["Quantity first.", <em key="e">Judgement later.</em>]} />
-          <div className="card-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", marginTop: 56, gap: 28 }}>
-            {clusters.map(([t, bg, r, items]) => (
-              <Reveal key={t as string}>
-                <div className="cluster" style={{ background: bg as string, ["--r" as any]: r, border: "1px solid var(--line)" }}>
-                  <h4>{t as string}</h4>
-                  <ul>{(items as string[]).map((x) => <li key={x}>{x}</li>)}</ul>
+          <Reveal><p className="research-intro" style={{ color: "var(--ink)" }}>These are proposed ideas generated from the research themes, not implemented or validated features.</p></Reveal>
+          <div className="idea-cards">
+            {ideas.map(([t, bg, r, items], i) => (
+              <Reveal key={t} delay={i * 90}>
+                <div className="idea-card" style={{ background: bg, ["--r" as any]: r }}>
+                  <span className="mini">Proposed ideas</span>
+                  <h4>{t}</h4>
+                  <ul>{items.map((x) => <li key={x}>{x}</li>)}</ul>
+                  <span className="big-n">0{i + 1}</span>
                 </div>
               </Reveal>
             ))}
@@ -192,95 +196,130 @@ export default function Bo() {
         <div className="wrap">
           <p className="label sec-label">07 · Prioritisation</p>
           <SplitHeadline className="display md" lines={["Focus on what matters.", <em key="e">Then validate.</em>]} />
-          <Reveal className="moscow" style={{ marginTop: 48 }}>
-            <div><h5>Must have</h5>Clear price split · Verified profiles · Live trip tracking · Pick-up time & detour info</div>
-            <div><h5>Should have</h5>Reviews & ratings · Ride preferences · Share-my-trip with a friend</div>
-            <div><h5>Could have</h5>Savings tracker · Favourite co-riders · Rewards for regular riders</div>
-            <div><h5>Won’t have (now)</h5>In-app chat with strangers before booking · Social feed</div>
+          <Reveal className="matrix-wrap">
+            <span className="axis-y">User impact · Low → High</span>
+            <div className="matrix">
+              <div><h5>Quick wins</h5><ul>
+                <li>Require student verification by scanning the student ID card in the app, to unlock extra student discounts</li>
+                <li>App holds a deposit and calculates each passenger’s fare after drop-off</li>
+                <li>Membership program: earn points and receive rewards</li>
+                <li>Monthly savings summary at month-end, comparing the cost of shared rides vs. riding solo</li></ul></div>
+              <div><h5>Strategic bets</h5><ul>
+                <li>Use AI to support ride matching</li>
+                <li>Flexible pickup and drop-off points: not fixed, so passengers can be dropped at one shared point within 5 km</li>
+                <li>Multiple safety features: SOS button, trip sharing with family or friends, location tracking, live route</li></ul></div>
+              <div><h5>Fill-ins</h5><ul><li>School-based carpooling: groups for concert goer, HAN University, AUV, etc.</li></ul></div>
+              <div><h5>Explore later</h5><ul><li>Daily ride booking: save regular pickup and drop-off addresses so customers can book a shared ride with one tap</li></ul></div>
+            </div>
+            <span className="axis-x">Implementation effort · Low → High</span>
           </Reveal>
         </div>
       </section>
 
-      {/* 08 Visual design */}
-      <section className="section" style={{ background: "#efede8" }}>
-        <div className="wrap grid-2" style={{ alignItems: "start" }}>
-          <div>
-            <p className="label sec-label">08 · Visual design</p>
-            <SplitHeadline className="display md" lines={["Logo guide"]} />
-            <Reveal style={{ display: "flex", gap: 24, marginTop: 40, alignItems: "center", flexWrap: "wrap" }}>
-              <div className="bo-logo">bo</div>
-              <div className="bo-logo" style={{ background: "var(--ink)" }}>bo</div>
-              <p className="serif" style={{ fontSize: 28, color: "var(--pink)", fontStyle: "italic" }}>bo with ease</p>
-            </Reveal>
+      {/* 08 Design system */}
+      <section className="section white">
+        <div className="wrap">
+          <p className="label sec-label">08 · Design system</p>
+          <h2 className="display sm"><span className="pink-text">Logo</span> guide</h2>
+          <div className="ds-cards">
+            <Reveal><Tilt max={6}><img src="/images/bo-lockup.jpg" alt="bo primary lockup: pink circle logo with the tagline Go with ease" /></Tilt></Reveal>
+            <Reveal delay={120}><Tilt max={6}><img src="/images/bo-icons.jpg" alt="bo iconography: 3D icons for food, tools, groceries, parcels and cars" /></Tilt></Reveal>
           </div>
-          <div>
-            <SplitHeadline className="display md" lines={[<em key="e" style={{ color: "var(--pink)" }}>Typography</em>]} />
-            <Reveal style={{ display: "flex", gap: 32, marginTop: 40, alignItems: "end", flexWrap: "wrap" }}>
-              <span style={{ fontSize: 120, lineHeight: 0.8, fontWeight: 600 }}>Aa</span>
-              <div className="small">Bold, modern, powerful.<br />Used for headings and buttons.</div>
-              <div style={{ display: "flex", gap: 10 }}>
-                {["#FF2E93", "#111111", "#FFFFFF", "#FFD1E6"].map((c) => <span key={c} title={c} style={{ width: 48, height: 48, borderRadius: "50%", background: c, border: "1px solid var(--line)" }} />)}
-              </div>
-            </Reveal>
-          </div>
+          <h2 className="display sm" style={{ textAlign: "right", marginTop: 48 }}><span className="pink-text">Typo</span>graphy</h2>
+          <Reveal><img className="wide-img" src="/images/bo-type-spec.jpg" alt="Typeface Overused Grotesk, character matrix and colour ramps (pink #FF359A, accent blue, success green, warning orange, neutrals)" /></Reveal>
+          <h2 className="display sm" style={{ marginTop: 56 }}><span className="pink-text">Prototype</span> &amp; Carpool Application</h2>
+        </div>
+        <div className="mockups">
+          {["subway", "billboard", "car"].map((m) => (
+            <Reveal key={m} className="mockup"><img src={`/images/bo-mock-${m}.jpg`} alt={`bo brand mockup: ${m}`} /></Reveal>
+          ))}
         </div>
       </section>
 
-      {/* 09 UI */}
-      <section className="section" style={{ background: "var(--ink)", color: "#fff" }}>
+      {/* 09 Sketch */}
+      <section className="section white" style={{ paddingTop: 72 }}>
         <div className="wrap">
-          <p className="label sec-label">09 · UI design</p>
-          <div className="grid-2">
-            <div className="phone-stage"><Tilt><img src="/images/bo-phone.jpg" alt="bo home screen" /></Tilt></div>
-            <div>
-              <SplitHeadline className="display md" lines={[<em key="e">Home screen</em>]} />
-              <Reveal style={{ marginTop: 32 }}>
-                <div className="annot"><b>Quick access</b>Ride and carpooling sit side by side, so comparing them is the first thing you can do.</div>
-                <div className="annot"><b>Promotions & discovery</b>Deals and savings are visible early, making the financial value clear at first contact.</div>
-                <div className="annot"><b>Beyond transportation</b>Food, delivery and other services turn the app into an everyday tool, encouraging return visits.</div>
+          <p className="label sec-label">09 · Sketch</p>
+          <Gallery shots={[{ src: "/images/bo-sketch.jpg", alt: "Low-fidelity wireframe sketches of the bo app" }]} single />
+        </div>
+      </section>
+
+      {/* UI design */}
+      <section className="section black">
+        <div className="wrap">
+          <p className="label sec-label">08 · UI design</p>
+        </div>
+        <Reveal className="ui-illustration"><img src="/images/bo-ui-illustration.jpg" alt="Line-drawn city with a pink bo car and phone" /></Reveal>
+        <div className="wrap">
+          <h2 className="display md pink-text" style={{ marginTop: 24 }}>Home <em>screen</em></h2>
+          <p className="ui-intro">The bo Home Screen brings everyday mobility services together in one place, helping users discover convenient and affordable ways to travel.</p>
+          <div className="annotated">
+            <Reveal className="annotated-phone"><Tilt max={6}><img src="/images/bo-home-phone.jpg" alt="bo home screen" /></Tilt></Reveal>
+            <ol className="annots">
+              {annotations.map(([t, d], i) => (
+                <Reveal as="li" key={t} delay={i * 120}><span className="num">{i + 1}</span><div><b>{t}</b><p>{d}</p></div></Reveal>
+              ))}
+            </ol>
+          </div>
+
+          <h2 className="display md" style={{ marginTop: 120, color: "#fff" }}>Search → Compare → Review</h2>
+          <p className="ui-intro right">The primary flow keeps the decision simple. Supporting features appear when they are useful rather than competing for attention.</p>
+          <div className="flow-phones">
+            {[["search", "01 · Search", "Start with a familiar destination-first pattern."], ["compare", "02 · Compare", "Show total price and time side by side."], ["review", "03 · Review", "Re-check pickup, arrival, and support within reach."]].map(([k, t, d], i) => (
+              <Reveal key={k} delay={i * 140} className={`flow-phone fp-${k}`}>
+                <Tilt max={8}><img src={`/images/bo-${k}.jpg`} alt={`bo ${k} screen`} /></Tilt>
+                <p className="fp-title">{t}</p><p className="fp-desc">{d}</p>
               </Reveal>
-            </div>
+            ))}
           </div>
-          <div style={{ marginTop: 120 }}>
-            <SplitHeadline className="display sm" lines={["Search → Compare → Review →", <em key="e">Book → Track → Arrive.</em>]} />
-            <Flow steps={["Search", "Compare", "Review", "Book", "Track", "Arrive"]} bg="var(--pink)" fg="var(--ink)" />
-          </div>
+          <h2 className="display md pink-text" style={{ marginTop: 100 }}><em>Book → Track → Arrive.</em></h2>
         </div>
+        <Reveal className="book-track"><img src="/images/bo-book-track.jpg" alt="Three bo screens: payment, finding a driver, and your captain is on the way" /></Reveal>
       </section>
 
-      {/* 10 Validation */}
-      <section className="section">
+      {/* 09 Validation */}
+      <section className="section" style={{ paddingTop: 40 }}>
         <div className="wrap">
-          <p className="label sec-label">10 · Prototype & validation</p>
+          <p className="label sec-label">09 · Prototype &amp; validation</p>
           <SplitHeadline className="display md" lines={["A proposal to test.", <em key="e">Not a result to claim.</em>]} />
-          <div className="grid-2" style={{ marginTop: 56, alignItems: "start" }}>
+          <div className="grid-2 validation">
             <Reveal>
               <p className="label">Test scenario</p>
-              <p className="serif" style={{ fontSize: 30, lineHeight: 1.1 }}>“A user wants to travel to a local event, compare a private ride with a shared ride, review passenger information, book the shared ride, and track the journey.”</p>
+              <p className="serif scenario">“A user wants to travel to a social event, compares a private ride with a shared ride, reviews passenger information, books the shared ride, and tracks the journey.”</p>
             </Reveal>
             <Reveal delay={150}>
               <p className="label">Evaluation questions</p>
-              <ul className="small" style={{ paddingLeft: 18 }}>
-                <li>Do users understand the price difference between private and shared rides?</li>
-                <li>Does passenger information make them feel safer about sharing?</li>
-                <li>Can they complete a booking without help?</li>
-                <li>Does live tracking reduce uncertainty about timing?</li>
+              <ul className="eval">
+                <li>Can users compare options without assistance?</li>
+                <li>Do they understand price and arrival time?</li>
+                <li>Can they find verification information?</li>
+                <li>Can they choose or decline confidently?</li>
+                <li>Can they locate tracking and emergency support?</li>
               </ul>
             </Reveal>
           </div>
         </div>
       </section>
 
-      {/* 11 Reflection */}
-      <section className="section" style={{ background: "var(--pink)" }}>
+      {/* 10 Reflection */}
+      <section className="section pinkbg">
         <div className="wrap">
-          <p className="label sec-label">11 · Reflection</p>
-          <SplitHeadline className="display md" lines={["A better ride-sharing experience starts", <em key="e" style={{ color: "#fff" }}>with giving people more control.</em>]} />
-          <Reveal><p className="lead" style={{ marginTop: 32 }}>The design process is not over here. The next step is testing these ideas with real riders to learn which features actually move people from curious to confident.</p></Reveal>
+          <p className="label sec-label">10 · Reflection</p>
+          <SplitHeadline className="display md" lines={["A better ride - sharing experience starts", <>with giving people <em style={{ color: "#fff" }}>more control.</em></>]} />
+          <div className="grid-2" style={{ marginTop: 40, alignItems: "start" }}>
+            <Reveal><p className="serif tension">The design tension is not one choice, but three: affordability without sacrificing time; shared mobility without sacrificing trust; convenience without sacrificing personal comfort.</p></Reveal>
+            <Reveal delay={150}>
+              <p style={{ margin: "0 0 4px", fontSize: 14 }}>Proposed next steps</p>
+              <ul className="next-steps">
+                <li>Validate assumptions with target users.</li><li>Test the core booking flow.</li><li>Evaluate price and arrival comparisons.</li>
+                <li>Investigate privacy and feasibility.</li><li>Iterate from actual feedback.</li>
+              </ul>
+            </Reveal>
+          </div>
         </div>
       </section>
 
-      <NextProject href="/work/the-nest" title="The Nest" color="var(--yellow)" />
+      <NextProject href="/work/the-nest" title="The Nest" color="var(--purple)" light />
     </div>
   );
 }
