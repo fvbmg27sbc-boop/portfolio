@@ -71,7 +71,10 @@ export default function Bo() {
                 <div><dt>Tools</dt><dd>Figma</dd></div>
               </dl>
             </div>
-            <Tilt max={6} className="bo-hero-phones"><img src="/images/bo-hero-phones.jpg" alt="Two bo app screens: Choose your ride and Home" /></Tilt>
+            <Tilt max={6} className="bo-hero-phones">
+              <img className="ph-back" src="/images/bo-phone-ride.webp" alt="bo app screen: Choose your ride" />
+              <img className="ph-front" src="/images/bo-phone-home.webp" alt="bo app screen: Home" />
+            </Tilt>
           </div>
         </div>
       </section>
