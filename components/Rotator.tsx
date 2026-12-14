@@ -4,15 +4,16 @@ import { useEffect, useState } from "react";
 
 /** An image slot that slides through several designs on its own (like a story carousel).
  *  Pauses on hover; click opens the current design large, with arrows to browse. */
-export default function Rotator({ images, alt, caption, interval = 2200, className = "" }: { images: string[]; alt: string; caption?: string; interval?: number; className?: string }) {
+export default function Rotator({ images, alt, caption, interval = 2200, className = "", ratio = "9 / 16", fit = "cover", delay = 0 }: { images: string[]; alt: string; caption?: string; interval?: number; className?: string; ratio?: string; fit?: "cover" | "contain"; delay?: number }) {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
     if (paused || open || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setInterval(() => setI((n) => (n + 1) % images.length), interval);
-    return () => clearInterval(t);
+    let t: ReturnType<typeof setInterval>;
+    const start = setTimeout(() => { setI((n) => (n + 1) % images.length); t = setInterval(() => setI((n) => (n + 1) % images.length), interval); }, interval + delay);
+    return () => { clearTimeout(start); clearInterval(t); };
   }, [paused, open, images.length, interval]);
 
   useEffect(() => {
@@ -34,7 +35,7 @@ export default function Rotator({ images, alt, caption, interval = 2200, classNa
   return (
     <>
       <button className={`g-item rotator ${className}`} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onClick={() => setOpen(true)} data-cursor="View" aria-label={`Enlarge: ${alt}`}>
-        <span className="rot-frame">
+        <span className="rot-frame" style={{ aspectRatio: ratio, ["--fit" as any]: fit }}>
           <AnimatePresence initial={false} mode="popLayout">
             <motion.img
               key={images[i]}

@@ -2,12 +2,12 @@
 import Gallery, { Shot } from "./Gallery";
 import Rotator from "./Rotator";
 
+const popups = ["halloween", "ryan", "ricky", "cobo", "wax", "360bs"].map((n) => `/images/cl-pop-${n}.webp`);
+const banners = ["/images/cl-email.jpg", "/images/cl-banner-merch.webp"];
 const covers = ["dom", "justin", "anthony", "nyjah", "logan", "jayden", "matej"].map((n) => `/images/cl-cover-${n}.webp`);
 
 const shots: Shot[] = [
-  { src: "/images/cl-popup.jpg", alt: "In-app pop-up: Ricky Glaser challenge", caption: "In-app pop-up noti", className: "g-popup" },
   { src: "/images/cl-challenge.jpg", alt: "In-app challenge cover", caption: "In-app challenge covers", className: "g-challenge" },
-  { src: "/images/cl-email.jpg", alt: "Welcome email chain header", caption: "Email Welcoming chain", className: "g-email" },
   { src: "/images/cl-yellow.jpg", alt: "CityLegends 2025 graphic", className: "g-yellow" },
   { src: "/images/cl-hebell.jpg", alt: "Hebell giveaway graphic", className: "g-hebell" },
   { src: "/images/cl-halloween.jpg", alt: "Halloween challenge poster", className: "g-halloween" },
@@ -23,9 +23,12 @@ export default function ClGallery() {
       layout={(items) => (
         <div className="cl-gallery">
           <Rotator images={covers} alt="Best of video covers for CityLegends athletes" caption="Video covers" className="g-video" />
-          {items.slice(0, 5)}
+          <Rotator images={popups} alt="In-app challenge pop-ups for CityLegends" caption="In-app pop-up noti" className="g-popup" ratio="1002 / 1716" fit="contain" delay={700} />
+          {items.slice(0, 1)}
+          <Rotator images={banners} alt="Email and in-app banners for CityLegends" caption="Email Welcoming chain" className="g-email" ratio="2.5 / 1" fit="contain" interval={3000} delay={1400} />
+          {items.slice(1, 3)}
           <p className="g-other serif">Other<br />Graphic<br />Designs</p>
-          {items.slice(5)}
+          {items.slice(3)}
         </div>
       )}
     />
