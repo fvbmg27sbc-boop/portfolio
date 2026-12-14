@@ -1948,6 +1948,8 @@ button {
 .g-other { grid-column: 9 / span 4; color: #fff; font-size: clamp(30px, 3.6vw, 50px); line-height: 1.1; margin: 0 0 0 16px; }
 .g-halloween { grid-column: 1 / span 4; } .g-christmas { grid-column: 5 / span 4; }
 .g-360 { grid-column: 1 / span 5; } .g-collage { grid-column: 6 / span 5; }
+.g-o3 { grid-column: span 3; } .g-o4 { grid-column: span 4; }
+.g-yellow img { border-radius: 4px; }
 .cl .reels { grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 760px; }
 .cl .reel img { aspect-ratio: 181 / 319; filter: none; }
 .views { display: inline-block; background: var(--orange); color: var(--ink); font-size: 8px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding: 6px 8px; margin-top: 10px; }
